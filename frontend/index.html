@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Link Later • Save Links Beautifully</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body data-theme="light">
+
+  <section id="authPage" class="auth-page">
+    <div class="auth-container">
+      <div class="auth-illustration">
+        <div class="illustration-content">
+          <div class="logo-animation">
+            <i class="fas fa-link"></i>
+          </div>
+          <h1>Link Later</h1>
+          <p class="tagline">Save links. Organize memories. Revisit anytime.</p>
+          <div class="features">
+            <div class="feature">
+              <i class="fas fa-save"></i>
+              <span>Save with one click</span>
+            </div>
+            <div class="feature">
+              <i class="fas fa-tags"></i>
+              <span>Organize with tags</span>
+            </div>
+            <div class="feature">
+              <i class="fas fa-search"></i>
+              <span>Quick search</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="auth-card">
+        <button id="authThemeToggle" class="icon-btn auth-toggle" aria-label="Toggle theme">
+          <i id="authThemeIcon" class="fas fa-moon"></i>
+        </button>
+
+        <h2>Welcome Back</h2>
+        <p class="auth-subtitle">Sign in to access your saved links</p>
+
+        <div class="input-group">
+          <label for="email"><i class="fas fa-envelope"></i> Email</label>
+          <input id="email" type="email" placeholder="you@example.com" aria-label="Email" required/>
+        </div>
+        
+        <div class="input-group password-group">
+          <label for="password"><i class="fas fa-lock"></i> Password</label>
+          <div class="password-wrapper">
+            <input id="password" type="password" placeholder="Enter your password" aria-label="Password" required/>
+            <button type="button" id="togglePassword" class="password-toggle" aria-label="Show password">
+              <i id="passwordIcon" class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button id="authBtn" class="btn primary">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+
+        <div class="auth-footer">
+          <p>
+            New here?
+            <button id="switchBtn" class="link-btn">Create an account</button>
+          </p>
+        </div>
+
+        <p id="authMsg" class="message"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="appPage" class="app-page hidden">
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo">
+          <i class="fas fa-link"></i>
+          <h1>Link Later</h1>
+        </div>
+        <div class="stats">
+          <span class="stat">
+            <i class="fas fa-link"></i>
+            <span id="linkCount">0</span> links
+          </span>
+        </div>
+      </div>
+      
+      <div class="header-right">
+        <div class="search-container">
+          <i class="fas fa-search search-icon"></i>
+          <input id="search" class="search" placeholder="Search links..." aria-label="Search"/>
+        </div>
+        
+        <div class="header-actions">
+          <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">
+            <i id="themeIcon" class="fas fa-moon"></i>
+          </button>
+          <button id="logoutBtn" class="btn logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-content">
+      <div class="content-header">
+        <h2>Your Links</h2>
+        <button class="btn secondary" onclick="showAddLinkForm()">
+          <i class="fas fa-plus"></i> Add Link
+        </button>
+      </div>
+
+      <div id="addLinkForm" class="card add-link-card hidden">
+        <h3><i class="fas fa-plus-circle"></i> Add a New Link</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="url"><i class="fas fa-link"></i> URL</label>
+            <input id="url" type="url" placeholder="https://example.com" aria-label="URL"/>
+          </div>
+          <div class="form-group">
+            <label for="title"><i class="fas fa-heading"></i> Title</label>
+            <input id="title" placeholder="Descriptive title" aria-label="Title"/>
+          </div>
+          <div class="form-group">
+            <label for="tags"><i class="fas fa-tags"></i> Tags</label>
+            <input id="tags" placeholder="work, inspiration, tutorial" aria-label="Tags"/>
+            <small>Separate with commas</small>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="note"><i class="fas fa-sticky-note"></i> Note</label>
+          <textarea id="note" placeholder="Why did you save this? What's interesting about it?" aria-label="Note" rows="3"></textarea>
+        </div>
+        
+        <div class="form-actions">
+          <button onclick="hideAddLinkForm()" class="btn cancel-btn">
+            Cancel
+          </button>
+          <button id="addBtn" onclick="addLink()" class="btn primary">
+            <i class="fas fa-save"></i> Save Link
+          </button>
+        </div>
+      </div>
+
+      <div id="links" class="links-container">
+        <div class="empty-state">
+          <i class="fas fa-link"></i>
+          <h3>No links yet</h3>
+          <p>Start by adding your first link!</p>
+          <button class="btn primary" onclick="showAddLinkForm()">
+            <i class="fas fa-plus"></i> Add Your First Link
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>Made with <i class="fas fa-heart"></i> • Link Later v1.0</p>
+    </footer>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
